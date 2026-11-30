@@ -46,6 +46,14 @@ L2 не змінювався. За буквою AC27 («не гірші за p95
 заявка й результат видно одразу (`test/integration/standings-read-model.test.ts`).
 Застарілість на кількох інстансах обмежено TTL — чесне обмеження в ADR 0009.
 
-## Що перевірив я [я]
+## Перевірки [AI-асистент]
 
-<!-- ЗАПОВНИ: перепрогнав npm run load / explain? відкрив .cpuprofile у DevTools? -->
+Ці перевірки 30.11.2026 запускав AI-асистент (Claude) на коміті `a40648b`, не студент:
+
+- `npm run check` — exit 0: format, lint, typecheck, audit, 163 тести у 18 файлах, build, e2e.
+- `npm run explain` → [`docs/perf/explain-a40648b.md`](../docs/perf/explain-a40648b.md):
+  таблиця (L1) — 1 SQL-запит; L2 — 3, L3 — 1, L4 — 4.
+- `npm run load -- https://tournament-planner-staging.onrender.com --label=ai-check --scenarios=L1 --repeats=1`
+  → [`docs/perf/ai-check-a40648b.md`](../docs/perf/ai-check-a40648b.md): p50 63 мс, p95 137 мс,
+  p99 234 мс, 131 RPS, 0 помилок — p95 у межах очікуваних 120–200 мс.
+- `GET /version` на стейджі повертає `sha` `a40648b…` — збігається з `main`.
