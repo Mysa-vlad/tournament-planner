@@ -1,0 +1,22 @@
+{
+  "target": "https://tournament-planner-staging.onrender.com",
+  "version": {
+    "sha": "a40648b6d2b70cbf8d39a992937607abc0ba07d8",
+    "version": "0.1.0",
+    "startedAt": "2026-11-30T12:02:54.571Z"
+  },
+  "raw": {
+    "L1": [
+      {
+        "p50": 63.069,
+        "p95": 137.1753,
+        "p99": 233.8536,
+        "rps": 131,
+        "requests": 2629,
+        "errors": 0,
+        "loopP99": 99.81,
+        "rssMb": 84.4
+      }
+    ]
+  }
+}
